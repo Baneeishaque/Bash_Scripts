@@ -1,4 +1,7 @@
 #!/bin/bash
+
+# deprecated in favour of https://raw.githubusercontent.com/Baneeishaque/github-org-backup-powershell/refs/heads/master/Clone-GitHubOrg.ps1
+
 # The script clones all repositories of an GitHub organization.
 # Author: Jens-Andre Koch
 
