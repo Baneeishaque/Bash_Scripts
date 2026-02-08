@@ -394,6 +394,8 @@ is_yum_based() { is_linux && command -v yum >/dev/null 2>&1; }
 is_zypper_based() { is_linux && command -v zypper >/dev/null 2>&1; }
 
 todo_msg() {
+
+    require_echo
     echo "TODO: $1"
     exit 1
 }

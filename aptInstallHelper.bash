@@ -1,5 +1,9 @@
 #!/bin/bash
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=utils.bash
+source "$SCRIPT_DIR/utils.bash"
+
 # Usage: validate_platform_support <tool>
 validate_platform_support() {
 
@@ -23,6 +27,7 @@ validate_platform_support() {
 
     else
 
+        require_echo
         echo "Unsupported OS."
         exit 1
 
@@ -32,6 +37,7 @@ validate_platform_support() {
 # Function to install packages using apt
 # Args:
 #   $1: Package name(s) to install (space-separated)
+#   $2: (Optional) If "true", skips the initial platform check and message (Default: false)
 # Returns:
 #   0: Installation successful
 #   1: Installation failed
@@ -39,6 +45,7 @@ aptInstall() {
 
     local skip_check="${2:-false}"
 
+    require_echo
     if [ -z "$1" ]; then
 
         echo "Error: No package name(s) provided."
@@ -48,16 +55,18 @@ aptInstall() {
 
     local SCRIPT_DIR
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    # shellcheck source=utils.bash
     source "$SCRIPT_DIR/utils.bash"
 
     if [[ "$skip_check" != "true" ]]; then
         validate_platform_support "$1"
     fi
 
-    echo "Updating package index..."
+    require_bash
     bash "$SCRIPT_DIR/$SCRIPT_UPDATE_PACKAGE_INDEX"
 
     require_apt
+    require_sudo
     echo "Installing package(s): $1"
 
     # shellcheck disable=SC2086
