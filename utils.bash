@@ -1,15 +1,17 @@
 #!/bin/bash
 
 TOOL_ANSIBLE="ansible"
-TOOL_APT_GET="apt-get"
 TOOL_APT="apt"
+TOOL_APT_GET="apt-get"
 TOOL_AT="at"
 TOOL_AWK="awk"
 TOOL_AWS="aws"
 TOOL_AZ="az"
+TOOL_BASH="bash"
 TOOL_BREW="brew"
 TOOL_CARGO="cargo"
 TOOL_CHMOD="chmod"
+TOOL_CHOCOLATEY="choco"
 TOOL_CRON="cron"
 TOOL_CURL="curl"
 TOOL_CUT="cut"
@@ -20,10 +22,12 @@ TOOL_DIFF="diff"
 TOOL_DIG="dig"
 TOOL_DIRNAME="dirname"
 TOOL_DNF="dnf"
-TOOL_DOCKER_COMPOSE="docker-compose"
 TOOL_DOCKER="docker"
+TOOL_DOCKER_COMPOSE="docker-compose"
 TOOL_DPKG="dpkg"
 TOOL_DU="du"
+TOOL_ECHO="echo"
+TOOL_FLATPAK="flatpak"
 TOOL_FREE="free"
 TOOL_GCC="gcc"
 TOOL_GCLOUD="gcloud"
@@ -54,14 +58,18 @@ TOOL_NSLOOKUP="nslookup"
 TOOL_PACMAN="pacman"
 TOOL_PATCH="patch"
 TOOL_PING="ping"
+TOOL_PIP="pip"
+TOOL_PIP3="pip3"
 TOOL_PS="ps"
 TOOL_PYTHON3="python3"
 TOOL_RM="rm"
 TOOL_RUSTC="rustc"
 TOOL_SCP="scp"
+TOOL_SCOOP="scoop"
 TOOL_SCREEN="screen"
 TOOL_SED="sed"
 TOOL_SERVICE="service"
+TOOL_SNAP="snap"
 TOOL_SORT="sort"
 TOOL_SSH="ssh"
 TOOL_STAT="stat"
@@ -88,6 +96,7 @@ TOOL_WATCH="watch"
 TOOL_WC="wc"
 TOOL_WGET="wget"
 TOOL_WHICH="which"
+TOOL_WINGET="winget"
 TOOL_YARN="yarn"
 TOOL_ZIP="zip"
 
@@ -249,20 +258,44 @@ require_tool_with_installer_in_shell() {
     require_tool_with_installer "$1" "$2" "false" "${3:-}"
 }
 
-require_dirname()  { require_tool_with_installer "$TOOL_DIRNAME"; }
+require_ansible() { require_tool_with_installer "$TOOL_ANSIBLE"; }
+require_apt()   { require_tool_with_installer "$TOOL_APT"; }
+require_apt_get() { require_tool_with_installer "$TOOL_APT_GET"; }
 
-require_tree()  {
+require_arch_pacman() {
 
-    require_dirname
-    require_tool_with_installer "$TOOL_TREE" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$SCRIPT_INSTALL_TREE";
+    require_tool_with_installer "$TOOL_PACMAN" "" "true" 'is_linux && command -v pacman >/dev/null 2>&1'
 }
 
-require_curl()  { require_tool_with_installer "$TOOL_CURL"; }
-require_sudo()  { require_tool_with_installer "$TOOL_SUDO"; }
-require_dd()    { require_tool_with_installer "$TOOL_DD"; }
+require_at()    { require_tool_with_installer "$TOOL_AT"; }
+require_aws()   { require_tool_with_installer "$TOOL_AWS"; }
+require_awk()    { require_tool_with_installer "$TOOL_AWK"; }
+require_az()    { require_tool_with_installer "$TOOL_AZ"; }
+require_bash()  { require_tool_with_installer "$TOOL_BASH"; }
+require_brew()   { require_tool_with_installer "$TOOL_BREW"; }
+require_cargo() { require_tool_with_installer "$TOOL_CARGO"; }
 require_chmod() { require_tool_with_installer "$TOOL_CHMOD"; }
-require_tee()   { require_tool_with_installer "$TOOL_TEE"; }
-require_apt()   { require_tool_with_installer "$TOOL_APT"; }
+require_chocolatey() { require_tool_with_installer "$TOOL_CHOCOLATEY"; }
+require_cron()  { require_tool_with_installer "$TOOL_CRON"; }
+require_curl()  { require_tool_with_installer "$TOOL_CURL"; }
+require_cut()    { require_tool_with_installer "$TOOL_CUT"; }
+require_date()   { require_tool_with_installer "$TOOL_DATE"; }
+require_dd()    { require_tool_with_installer "$TOOL_DD"; }
+require_df()    { require_tool_with_installer "$TOOL_DF"; }
+require_diff()  { require_tool_with_installer "$TOOL_DIFF"; }
+require_dig()   { require_tool_with_installer "$TOOL_DIG"; }
+require_dirname()  { require_tool_with_installer "$TOOL_DIRNAME"; }
+require_dnf()    { require_tool_with_installer "$TOOL_DNF"; }
+require_docker() { require_tool_with_installer "$TOOL_DOCKER"; }
+require_docker_compose() { require_tool_with_installer "$TOOL_DOCKER_COMPOSE"; }
+require_dpkg()    { require_tool_with_installer "$TOOL_DPKG"; }
+require_du()    { require_tool_with_installer "$TOOL_DU"; }
+require_echo()    { require_tool_with_installer "$TOOL_ECHO"; }
+require_flatpak() { require_tool_with_installer "$TOOL_FLATPAK"; }
+require_free()  { require_tool_with_installer "$TOOL_FREE"; }
+require_g++()   { require_tool_with_installer "$TOOL_GPP"; }
+require_gcc()   { require_tool_with_installer "$TOOL_GCC"; }
+require_gcloud() { require_tool_with_installer "$TOOL_GCLOUD"; }
 
 require_gh()    {
 
@@ -270,20 +303,22 @@ require_gh()    {
     require_tool_with_installer "$TOOL_GH" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$SCRIPT_INSTALL_GH";
 }
 
+require_git()   { require_tool_with_installer "$TOOL_GIT"; }
+require_go()    { require_tool_with_installer "$TOOL_GO"; }
 require_grep()    { require_tool_with_installer "$TOOL_GREP"; }
-require_dpkg()    { require_tool_with_installer "$TOOL_DPKG"; }
-require_which()   { require_tool_with_installer "$TOOL_WHICH"; }
-require_uname()  { require_tool_with_installer "$TOOL_UNAME"; }
-require_date()   { require_tool_with_installer "$TOOL_DATE"; }
+require_head()   { require_tool_with_installer "$TOOL_HEAD"; }
+require_helm()  { require_tool_with_installer "$TOOL_HELM"; }
+require_htop()  { require_tool_with_installer "$TOOL_HTOP"; }
+require_ifconfig() { require_tool_with_installer "$TOOL_IFCONFIG"; }
+require_ip()    { require_tool_with_installer "$TOOL_IP"; }
+require_jq()    { require_tool_with_installer "$TOOL_JQ"; }
+require_kill()  { require_tool_with_installer "$TOOL_KILL"; }
+require_kubectl() { require_tool_with_installer "$TOOL_KUBECTL"; }
+require_lsof()  { require_tool_with_installer "$TOOL_LSOF"; }
+require_ltrace() { require_tool_with_installer "$TOOL_LTRACE"; }
+require_make()  { require_tool_with_installer "$TOOL_MAKE"; }
 require_mkdir()  { require_tool_with_installer "$TOOL_MKDIR"; }
-require_rm()     { require_tool_with_installer "$TOOL_RM"; }
-require_mv()     { require_tool_with_installer "$TOOL_MV"; }
-require_touch()  { require_tool_with_installer "$TOOL_TOUCH"; }
-
-require_arch_pacman() {
-
-    require_tool_with_installer "$TOOL_PACMAN" "" "true" 'is_linux && command -v pacman >/dev/null 2>&1'
-}
+require_mktemp() { require_tool_with_installer "$TOOL_MKTEMP"; }
 
 require_msys2_pacman() {
 
@@ -291,103 +326,72 @@ require_msys2_pacman() {
     require_tool_with_installer "$TOOL_PACMAN" "" "true" '[[ "$(uname -s)" =~ MSYS|MINGW ]] && command -v pacman >/dev/null 2>&1 && [[ -f /etc/msys2.ini || -d /etc/msys2 ]]'
 }
 
-require_brew()   { require_tool_with_installer "$TOOL_BREW"; }
-require_apt_get() { require_tool_with_installer "$TOOL_APT_GET"; }
-require_dnf()    { require_tool_with_installer "$TOOL_DNF"; }
-require_sed()    { require_tool_with_installer "$TOOL_SED"; }
-require_tr()     { require_tool_with_installer "$TOOL_TR"; }
-require_cut()    { require_tool_with_installer "$TOOL_CUT"; }
-require_head()   { require_tool_with_installer "$TOOL_HEAD"; }
-require_tail()   { require_tool_with_installer "$TOOL_TAIL"; }
-require_awk()    { require_tool_with_installer "$TOOL_AWK"; }
-require_stat()   { require_tool_with_installer "$TOOL_STAT"; }
-require_mktemp() { require_tool_with_installer "$TOOL_MKTEMP"; }
-require_tar()   { require_tool_with_installer "$TOOL_TAR"; }
-require_zip()   { require_tool_with_installer "$TOOL_ZIP"; }
-require_unzip() { require_tool_with_installer "$TOOL_UNZIP"; }
-require_git()   { require_tool_with_installer "$TOOL_GIT"; }
-require_make()  { require_tool_with_installer "$TOOL_MAKE"; }
-require_gcc()   { require_tool_with_installer "$TOOL_GCC"; }
-require_g++()   { require_tool_with_installer "$TOOL_GPP"; }
-require_python3() { require_tool_with_installer "$TOOL_PYTHON3"; }
+require_mv()     { require_tool_with_installer "$TOOL_MV"; }
+require_netstat() { require_tool_with_installer "$TOOL_NETSTAT"; }
 require_node()  { require_tool_with_installer "$TOOL_NODE"; }
 require_npm()   { require_tool_with_installer "$TOOL_NPM"; }
-require_yarn()  { require_tool_with_installer "$TOOL_YARN"; }
+require_nslookup() { require_tool_with_installer "$TOOL_NSLOOKUP"; }
+require_patch() { require_tool_with_installer "$TOOL_PATCH"; }
+require_ping()  { require_tool_with_installer "$TOOL_PING"; }
+require_pip() { require_tool_with_installer "$TOOL_PIP"; }
+require_pip3() { require_tool_with_installer "$TOOL_PIP3"; }
+require_ps()    { require_tool_with_installer "$TOOL_PS"; }
+require_python3() { require_tool_with_installer "$TOOL_PYTHON3"; }
+require_rm()     { require_tool_with_installer "$TOOL_RM"; }
 require_rustc() { require_tool_with_installer "$TOOL_RUSTC"; }
-require_cargo() { require_tool_with_installer "$TOOL_CARGO"; }
-require_go()    { require_tool_with_installer "$TOOL_GO"; }
-require_docker() { require_tool_with_installer "$TOOL_DOCKER"; }
-require_docker_compose() { require_tool_with_installer "$TOOL_DOCKER_COMPOSE"; }
-require_kubectl() { require_tool_with_installer "$TOOL_KUBECTL"; }
-require_helm()  { require_tool_with_installer "$TOOL_HELM"; }
-require_aws()   { require_tool_with_installer "$TOOL_AWS"; }
-require_az()    { require_tool_with_installer "$TOOL_AZ"; }
-require_gcloud() { require_tool_with_installer "$TOOL_GCLOUD"; }
+require_scp()   { require_tool_with_installer "$TOOL_SCP"; }
+require_scoop() { require_tool_with_installer "$TOOL_SCOOP"; }
+require_screen() { require_tool_with_installer "$TOOL_SCREEN"; }
+require_sed()    { require_tool_with_installer "$TOOL_SED"; }
+require_service() { require_tool_with_installer "$TOOL_SERVICE"; }
+require_snap() { require_tool_with_installer "$TOOL_SNAP"; }
+require_sort()  { require_tool_with_installer "$TOOL_SORT"; }
+require_ssh()   { require_tool_with_installer "$TOOL_SSH"; }
+require_stat()   { require_tool_with_installer "$TOOL_STAT"; }
+require_strace() { require_tool_with_installer "$TOOL_STRACE"; }
+require_sudo()  { require_tool_with_installer "$TOOL_SUDO"; }
+require_systemctl() { require_tool_with_installer "$TOOL_SYSTEMCTL"; }
+require_tail()   { require_tool_with_installer "$TOOL_TAIL"; }
+require_tar()   { require_tool_with_installer "$TOOL_TAR"; }
+require_tee()   { require_tool_with_installer "$TOOL_TEE"; }
 require_terraform() { require_tool_with_installer "$TOOL_TERRAFORM"; }
-require_ansible() { require_tool_with_installer "$TOOL_ANSIBLE"; }
+require_tmux()  { require_tool_with_installer "$TOOL_TMUX"; }
+require_top()   { require_tool_with_installer "$TOOL_TOP"; }
+require_touch()  { require_tool_with_installer "$TOOL_TOUCH"; }
+require_tr()     { require_tool_with_installer "$TOOL_TR"; }
+require_traceroute() { require_tool_with_installer "$TOOL_TRACEROUTE"; }
+
+require_tree()  {
+
+    require_dirname
+    require_tool_with_installer "$TOOL_TREE" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$SCRIPT_INSTALL_TREE";
+}
+
+require_uname()  { require_tool_with_installer "$TOOL_UNAME"; }
+require_uniq()  { require_tool_with_installer "$TOOL_UNIQ"; }
+require_unzip() { require_tool_with_installer "$TOOL_UNZIP"; }
+require_uptime() { require_tool_with_installer "$TOOL_UPTIME"; }
 require_vagrant() { require_tool_with_installer "$TOOL_VAGRANT"; }
 require_virtualbox() { require_tool_with_installer "$TOOL_VIRTUALBOX"; }
-require_ssh()   { require_tool_with_installer "$TOOL_SSH"; }
-require_scp()   { require_tool_with_installer "$TOOL_SCP"; }
-require_wget()  { require_tool_with_installer "$TOOL_WGET"; }
-require_systemctl() { require_tool_with_installer "$TOOL_SYSTEMCTL"; }
-require_service() { require_tool_with_installer "$TOOL_SERVICE"; }
-require_ps()    { require_tool_with_installer "$TOOL_PS"; }
-require_kill()  { require_tool_with_installer "$TOOL_KILL"; }
-require_netstat() { require_tool_with_installer "$TOOL_NETSTAT"; }
-require_lsof()  { require_tool_with_installer "$TOOL_LSOF"; }
-require_ifconfig() { require_tool_with_installer "$TOOL_IFCONFIG"; }
-require_ip()    { require_tool_with_installer "$TOOL_IP"; }
-require_ping()  { require_tool_with_installer "$TOOL_PING"; }
-require_traceroute() { require_tool_with_installer "$TOOL_TRACEROUTE"; }
-require_nslookup() { require_tool_with_installer "$TOOL_NSLOOKUP"; }
-require_dig()   { require_tool_with_installer "$TOOL_DIG"; }
-require_cron()  { require_tool_with_installer "$TOOL_CRON"; }
-require_at()    { require_tool_with_installer "$TOOL_AT"; }
-require_jq()    { require_tool_with_installer "$TOOL_JQ"; }
-require_sort()  { require_tool_with_installer "$TOOL_SORT"; }
-require_uniq()  { require_tool_with_installer "$TOOL_UNIQ"; }
-require_wc()    { require_tool_with_installer "$TOOL_WC"; }
-require_diff()  { require_tool_with_installer "$TOOL_DIFF"; }
-require_patch() { require_tool_with_installer "$TOOL_PATCH"; }
-require_strace() { require_tool_with_installer "$TOOL_STRACE"; }
-require_ltrace() { require_tool_with_installer "$TOOL_LTRACE"; }
-require_tmux()  { require_tool_with_installer "$TOOL_TMUX"; }
-require_screen() { require_tool_with_installer "$TOOL_SCREEN"; }
-require_htop()  { require_tool_with_installer "$TOOL_HTOP"; }
-require_top()   { require_tool_with_installer "$TOOL_TOP"; }
-require_df()    { require_tool_with_installer "$TOOL_DF"; }
-require_du()    { require_tool_with_installer "$TOOL_DU"; }
-require_free()  { require_tool_with_installer "$TOOL_FREE"; }
-require_uptime() { require_tool_with_installer "$TOOL_UPTIME"; }
 require_watch() { require_tool_with_installer "$TOOL_WATCH"; }
+require_wc()    { require_tool_with_installer "$TOOL_WC"; }
+require_wget()  { require_tool_with_installer "$TOOL_WGET"; }
+require_which()   { require_tool_with_installer "$TOOL_WHICH"; }
+require_winget() { require_tool_with_installer "$TOOL_WINGET"; }
+require_yarn()  { require_tool_with_installer "$TOOL_YARN"; }
+require_zip()   { require_tool_with_installer "$TOOL_ZIP"; }
 
 is_linux() { [[ "$(uname -s)" == "Linux" ]]; }
 is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
 is_windows() { [[ "$(uname -s)" =~ MINGW|MSYS|CYGWIN ]]; }
 
 is_apt_based() { is_linux && command -v apt >/dev/null 2>&1; }
-is_dnf_based() { is_linux && command -v dnf >/dev/null 2>&1; }
 is_arch_pacman_based() { is_linux && command -v pacman >/dev/null 2>&1; }
+is_dnf_based() { is_linux && command -v dnf >/dev/null 2>&1; }
+is_guix_based() { command -v guix >/dev/null 2>&1; }
+is_nix_based() { command -v nix-env >/dev/null 2>&1; }
 is_yum_based() { is_linux && command -v yum >/dev/null 2>&1; }
 is_zypper_based() { is_linux && command -v zypper >/dev/null 2>&1; }
-is_nix_based() { command -v nix-env >/dev/null 2>&1; }
-is_guix_based() { command -v guix >/dev/null 2>&1; }
-
-TOOL_SNAP="snap"
-TOOL_FLATPAK="flatpak"
-TOOL_PIP="pip"
-TOOL_PIP3="pip3"
-TOOL_WINGET="winget"
-TOOL_CHOCOLATEY="choco"
-TOOL_SCOOP="scoop"
-require_snap() { require_tool_with_installer "$TOOL_SNAP"; }
-require_flatpak() { require_tool_with_installer "$TOOL_FLATPAK"; }
-require_pip() { require_tool_with_installer "$TOOL_PIP"; }
-require_pip3() { require_tool_with_installer "$TOOL_PIP3"; }
-require_winget() { require_tool_with_installer "$TOOL_WINGET"; }
-require_chocolatey() { require_tool_with_installer "$TOOL_CHOCOLATEY"; }
-require_scoop() { require_tool_with_installer "$TOOL_SCOOP"; }
 
 todo_msg() {
     echo "TODO: $1"
