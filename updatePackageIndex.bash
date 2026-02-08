@@ -5,6 +5,6 @@ source "$SCRIPT_DIR/utils.bash"
 
 # shellcheck source=aptInstallHelper.bash
 source "$SCRIPT_DIR/$SCRIPT_APT_INSTALL_HELPER"
-dispatch_install_msg "$TOOL_APT"
+validate_platform_support "$TOOL_APT"
 
 sudo apt update

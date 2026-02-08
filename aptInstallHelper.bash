@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Usage: dispatch_install_msg <tool>
-dispatch_install_msg() {
+# Usage: validate_platform_support <tool>
+validate_platform_support() {
 
     local tool="$1"
 
@@ -20,9 +20,12 @@ dispatch_install_msg() {
             todo_msg "Install $tool on non-apt Linux (use manual download or other package manager)."
         fi
         return 0
+
     else
+
         echo "Unsupported OS."
         exit 1
+
     fi
 }
 
@@ -37,8 +40,10 @@ aptInstall() {
     local skip_check="${2:-false}"
 
     if [ -z "$1" ]; then
+
         echo "Error: No package name(s) provided."
         return 1
+
     fi
 
     local SCRIPT_DIR
@@ -46,7 +51,7 @@ aptInstall() {
     source "$SCRIPT_DIR/utils.bash"
 
     if [[ "$skip_check" != "true" ]]; then
-        dispatch_install_msg "$1"
+        validate_platform_support "$1"
     fi
 
     echo "Updating package index..."

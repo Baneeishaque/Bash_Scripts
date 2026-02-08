@@ -1,14 +1,17 @@
 #!/bin/bash
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=utils.bash
 source "$SCRIPT_DIR/utils.bash"
 
 if is_installed "$TOOL_GH"; then
+
     echo "GitHub CLI ($TOOL_GH) is already installed."
+
 else
     # shellcheck source=aptInstallHelper.bash
     source "$SCRIPT_DIR/$SCRIPT_APT_INSTALL_HELPER"
-    dispatch_install_msg "$TOOL_GH"
+    validate_platform_support "$TOOL_GH"
 
     require_curl
     require_sudo
